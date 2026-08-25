@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: LinkedIn Gemini Integration
+  version: 1.0.0
+  description: مخطط مخصص لربط Gemini بحساب لينكد إن عبر OAuth 2.0
+servers:
+  - url: https://api.linkedin.com/v2
+paths:
+  /userinfo:
+    get:
+      summary: الحصول على معلومات المستخدم الحالي
+      operationId: getUserInfo
+      security:
+        - linkedin_oauth:
+            - openid
+            - profile
+            - email
+      responses:
+        '200':
+          description: استجابة ناجحة
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  securitySchemes:
+    linkedin_oauth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://www.linkedin.com/oauth/v2/authorization
+          tokenUrl: https://www.linkedin.com/oauth/v2/accessToken
+          scopes:
+            openid: السماح بقراءة الهوية
+            profile: السماح بقراءة الملف الشخصي
+            email: السماح بقراءة البريد الإلكتروني
